@@ -1,31 +1,39 @@
-// Celia & Brian — scripts de l'accueil. Aucune dépendance externe.
+// Celia & Brian — scripts communs à toutes les pages. Aucune dépendance externe.
+// Chaque bloc vérifie que ses éléments existent : une page sans carte ou sans bouton flottant ne plante pas.
 {
   const menu = document.getElementById('menu');
   const ouvrir = document.getElementById('ouvrir-menu');
   const fermer = document.getElementById('fermer-menu');
   const flottant = document.getElementById('flottant');
   const setMenu = (ouvert) => {
+    if (!menu) return;
     menu.classList.toggle('ouvert', ouvert);
     ouvrir.setAttribute('aria-expanded', String(ouvert));
     document.body.style.overflow = ouvert ? 'hidden' : '';
     (ouvert ? fermer : ouvrir).focus();
   };
-  ouvrir.addEventListener('click', () => setMenu(true));
-  fermer.addEventListener('click', () => setMenu(false));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('ouvert')) setMenu(false); });
-  menu.addEventListener('click', (e) => { if (e.target.closest('a[aria-current]')) setMenu(false); });
+  if (menu && ouvrir && fermer) {
+    ouvrir.addEventListener('click', () => setMenu(true));
+    fermer.addEventListener('click', () => setMenu(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('ouvert')) setMenu(false); });
+    menu.addEventListener('click', (e) => { if (e.target.closest('a[aria-current]')) setMenu(false); });
+  }
 
   // Le bouton flottant se cache quand le bloc « Je réponds » est à l'écran
-  const vus = new Set();
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach((en) => en.isIntersecting ? vus.add(en.target) : vus.delete(en.target));
-    flottant.classList.toggle('cache', vus.size > 0);
-  }, { threshold: 0.25 });
-  obs.observe(document.getElementById('rsvp'));
+  const blocRsvp = document.getElementById('rsvp');
+  if (flottant && blocRsvp && 'IntersectionObserver' in window) {
+    const vus = new Set();
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => en.isIntersecting ? vus.add(en.target) : vus.delete(en.target));
+      flottant.classList.toggle('cache', vus.size > 0);
+    }, { threshold: 0.25 });
+    obs.observe(blocRsvp);
+  }
 
   // Carte : rien n'est chargé chez Google avant le clic (pas de cookies sans action)
   const zone = document.getElementById('carte');
-  document.getElementById('charger-carte').addEventListener('click', () => {
+  const btnCarte = document.getElementById('charger-carte');
+  if (zone && btnCarte) btnCarte.addEventListener('click', () => {
     const q = encodeURIComponent('Domaine du Petit Moiré, Sœurdres, 49330 Les Hauts-d’Anjou');
     const f = document.createElement('iframe');
     f.src = 'https://maps.google.com/maps?q=' + q + '&z=13&output=embed';
@@ -45,6 +53,7 @@
   const toast = document.getElementById('toast');
   let t;
   document.querySelectorAll('[data-todo]').forEach((a) => a.addEventListener('click', (e) => {
+    if (!toast) return;
     e.preventDefault();
     const label = a.textContent.trim();
     toast.textContent = /répond|viens/i.test(label) ? 'Le formulaire de réponse ouvre très bientôt.'
