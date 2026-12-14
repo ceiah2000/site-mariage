@@ -30,28 +30,6 @@
     obs.observe(blocRsvp);
   }
 
-  // Carte : rien n'est chargé chez Google avant le clic (pas de cookies sans action)
-  const zone = document.getElementById('carte');
-  const btnCarte = document.getElementById('charger-carte');
-  // Lien d'intégration fourni par Google Maps (fiche « Domaine du petit Moiré - Créa'nim »)
-  const EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3182.942034192384!2d-0.6090957232943799!3d47.736552878994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x480860ee928a46a5%3A0xfe11d41fd421b7ca!2sDomaine%20du%20petit%20Moir%C3%A9%20-%20Cr%C3%A9a\'nim!5e1!3m2!1sfr!2sfr!4v1797246160600!5m2!1sfr!2sfr';
-  const FICHE = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Domaine du petit Moiré - Créa\'nim, Sœurdres');
-  if (zone && btnCarte) btnCarte.addEventListener('click', () => {
-    const f = document.createElement('iframe');
-    f.src = EMBED;
-    f.title = 'Carte Google Maps du Domaine du Petit Moiré';
-    f.loading = 'lazy';
-    f.allowFullscreen = true;
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    const ext = document.createElement('a');
-    ext.className = 'carte__ext';
-    ext.href = FICHE;
-    ext.target = '_blank';
-    ext.rel = 'noopener';
-    ext.textContent = 'Ouvrir dans Maps ↗';
-    zone.replaceChildren(f, ext);
-  });
-
   // Pages pas encore en ligne : petit message au lieu d'une page d'erreur
   const toast = document.getElementById('toast');
   let t;

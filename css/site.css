@@ -110,7 +110,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lieu>*:not(.lieu__halo){position:relative}
 .lieu__texte{display:flex;flex-direction:column;gap:18px}
 .carte{background:var(--blanc);border-radius:16px;overflow:hidden}
-.carte__zone{position:relative;aspect-ratio:350/210;background:#E8E5DA url(../assets/carte.webp) center/cover no-repeat}
+.carte__zone{position:relative;aspect-ratio:350/210;background:#E8E5DA}
 .carte__zone iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .carte__btn{position:absolute;left:50%;bottom:20px;transform:translateX(-50%)}
 .carte__btn .rond svg{width:16px;height:16px}
@@ -119,15 +119,16 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* Programme */
 .programme{position:relative;display:flex;flex-direction:column;gap:18px;padding:66px var(--g) 48px;overflow-x:clip}
 .prog{padding-top:8px}
-.etape{position:relative;display:grid;grid-template-columns:16px 1fr;column-gap:16px;padding-bottom:28px}
-.etape::before{content:"";grid-row:1/span 3;width:14px;height:14px;margin:10px auto 0;border-radius:50%;background:var(--nuit)}
-.etape::after{content:"";position:absolute;left:7px;top:30px;bottom:0;width:2px;background:var(--sable)}
-.etape:nth-child(3)::after,.etape:last-child::after{display:none}
-.etape--dim::before{background:#E83B48}
-.etape__icone{display:none}
-.etape__heure{grid-column:2;font:400 28px/1 var(--display);letter-spacing:-.01em;margin-bottom:4px}
-.etape__titre{grid-column:2;font:500 20px/1.2 var(--display);letter-spacing:-.005em;margin-bottom:4px}
-.etape__texte{grid-column:2;color:var(--doux)}
+.etape{position:relative;display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto auto 1fr;column-gap:18px;padding-bottom:22px}
+.etape:last-child{padding-bottom:0}
+/* frise mobile (maquette 257:298) : icône dessinée, puis un trait sable jusqu'à l'étape suivante */
+.etape::after{content:"";position:absolute;left:31px;top:58px;bottom:22px;width:2px;background:var(--sable)}
+.etape:last-child::after{display:none}
+.etape__icone{grid-column:1;grid-row:1/span 3;width:64px;height:38px;margin-top:5px}
+.etape__heure{grid-column:2;font:400 34px/1 var(--display);letter-spacing:-.015em;margin:6px 0 4px}
+.etape__titre{grid-column:2;font:500 19px/1.3 var(--display);letter-spacing:-.005em;margin-bottom:4px}
+.etape__texte{grid-column:2;font-size:15px;line-height:1.5;color:var(--doux)}
+.seul-d{display:none}
 .feuillage,.etincelles{display:none}
 /* Icônes illustrées : PNG transparents recolorés par masque (note de dev Figma) */
 .ico-ill{display:block;flex:none;background:var(--nuit);-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
@@ -235,8 +236,11 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
   .programme{gap:48px;padding-top:80px;padding-bottom:80px}
   .prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0;position:relative;z-index:1}
-  .etape{display:flex;flex-direction:column;align-items:center;text-align:center;padding:44px 32px 36px;background:var(--blanc);border-radius:999px 999px 24px 24px}
-  .etape::before,.etape::after{display:none}
+  .etape{display:flex;flex-direction:column;align-items:center;text-align:center;padding:44px 32px 36px;background:var(--blanc);border-radius:144px 144px 24px 24px}
+  .etape::after{display:none}
+  .seul-m{display:none}.seul-d{display:inline}
+  .etape__heure{margin:0 0 10px}
+  .etape__texte{font-size:16px}
   .etape--dim{background:var(--creme);border:1.5px dashed rgba(15,56,42,.3)}
   .etape__icone{display:block;width:96px;height:64px;margin-bottom:56px}
   .etape__heure{font-size:56px;margin-bottom:10px;letter-spacing:-.02em;white-space:nowrap}
