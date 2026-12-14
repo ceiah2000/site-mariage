@@ -52,11 +52,40 @@
   // Pages pas encore en ligne : petit message au lieu d'une page d'erreur
   const toast = document.getElementById('toast');
   let t;
+  const dire = (msg) => {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('vu');
+    clearTimeout(t);
+    t = setTimeout(() => toast.classList.remove('vu'), 2600);
+  };
+
+  // Infos pratiques : copier l'adresse du Domaine
+  const copier = document.getElementById('copier-adresse');
+  if (copier) copier.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(copier.dataset.adresse); dire('Adresse copiée.'); }
+    catch { dire(copier.dataset.adresse); }
+  });
+
+  // Infos pratiques : 6 adresses visibles, les autres derrière un bouton (sans JS, tout est visible)
+  const liste = document.getElementById('adresses');
+  const plus = document.getElementById('plus-adresses');
+  if (liste && plus) {
+    liste.classList.add('replie');
+    plus.hidden = false;
+    plus.addEventListener('click', () => {
+      liste.classList.remove('replie');
+      plus.hidden = true;
+      const premiere = liste.querySelector('.adr--plus a');
+      if (premiere) premiere.focus({ preventScroll: true });
+    });
+  }
   document.querySelectorAll('[data-todo]').forEach((a) => a.addEventListener('click', (e) => {
     if (!toast) return;
     e.preventDefault();
     const label = a.textContent.trim();
-    toast.textContent = /répond|viens/i.test(label) ? 'Le formulaire de réponse ouvre très bientôt.'
+    toast.textContent = a.dataset.todo ? a.dataset.todo
+      : /répond|viens/i.test(label) ? 'Le formulaire de réponse ouvre très bientôt.'
       : a.lang === 'en' ? 'English version coming soon.'
       : 'Cette page arrive très bientôt.';
     toast.classList.add('vu');

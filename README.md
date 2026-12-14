@@ -5,6 +5,12 @@ Maquettes : Figma « MAI-2028 », page « Site final ». Règles de grille : sty
 
 ## Contenu
 - `index.html` : accueil (mobile, tablette, desktop dans un seul fichier)
+- `infos.html` : infos pratiques (venir, dormir au Domaine, 10 adresses autour, tenue, enfants, dimanche)
+- `faq.html` : questions et contacts (mariés, témoins)
+- `je-reponds.html` : formulaire Tally intégré
+- `merci.html` : page affichée après l'envoi du formulaire (redirection réglée dans Tally), avec `mariage-celia-brian.ics` pour l'agenda
+- `404.html` : page introuvable (servie automatiquement par Netlify)
+- Coordonnées des mariés et des témoins : boutons en attente (`data-todo`) dans `faq.html` et `merci.html`, à remplacer par des liens `tel:` / `mailto:`
 - `js/site.js` : menu, bouton flottant, carte chargée au clic, messages des pages à venir
 - `assets/` : images (WebP)
 - `fonts/` : Funnel Display et Funnel Sans, hébergées sur le site
