@@ -48,19 +48,6 @@
     catch { dire(copier.dataset.adresse); }
   });
 
-  // Infos pratiques : 6 adresses visibles, les autres derrière un bouton (sans JS, tout est visible)
-  const liste = document.getElementById('adresses');
-  const plus = document.getElementById('plus-adresses');
-  if (liste && plus) {
-    liste.classList.add('replie');
-    plus.hidden = false;
-    plus.addEventListener('click', () => {
-      liste.classList.remove('replie');
-      plus.hidden = true;
-      const premiere = liste.querySelector('.adr--plus a');
-      if (premiere) premiere.focus({ preventScroll: true });
-    });
-  }
   document.querySelectorAll('[data-todo]').forEach((a) => a.addEventListener('click', (e) => {
     if (!toast) return;
     e.preventDefault();
