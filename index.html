@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#F3F2EC">
+<meta name="theme-color" content="#FDFAEB">
 <title>Celia &amp; Brian · 20 mai 2028</title>
 <meta name="description" content="Celia & Brian se marient le samedi 20 mai 2028 au Domaine du Petit Moiré.">
 <link rel="preload" href="fonts/funnel-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,7 +30,7 @@ LAYOUT  3 paliers, une seule grille (style guide, section 11) :
 
 :root{
   color-scheme:light;
-  --nuit:#0F382A;--doux:#5E5850;--creme:#F3F2EC;--blanc:#fff;--sable:#E2D9C6;
+  --nuit:#0F382A;--doux:#3E4B4B;--creme:#FDFAEB;--blanc:#fff;--sable:#E2D9C6;
   --olive:#AFC42C;--ciel:#AADCF2;--orange:#FFA24C;--rose:#FFC5D1;--jaune:#FFD23F;
   --display:"Funnel Display",system-ui,sans-serif;--sans:"Funnel Sans",system-ui,sans-serif;
   /* La grille : marge = la plus grande entre --pad et ce qui reste autour de --max */
@@ -58,6 +58,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .h2{font:400 32px/1.06 var(--display);letter-spacing:-.015em}
 .lead{font-size:18px;color:var(--doux)}
 .nobr{white-space:nowrap}
+.br-d{display:none}
 .small{font-size:14px;line-height:1.5}
 
 /* Boutons */
@@ -75,7 +76,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lien:hover svg{transform:translateX(3px)}
 
 /* Navigation : bord à bord, à tous les paliers */
-.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px 12px 20px;background:rgba(243,242,236,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px 12px 20px;background:rgba(253,250,235,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .logo{font:500 20px/1.2 var(--display);letter-spacing:-.005em;white-space:nowrap}
 .logo .court{display:inline}.logo .long{display:none}
 .nav__liens,.nav__droite{display:none}
@@ -104,13 +105,11 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .menu__pied{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
 
 /* Ouverture */
-.ouverture{display:flex;flex-direction:column;gap:20px;padding:24px var(--g) 56px}
-.ouverture__illu{width:100%;aspect-ratio:340/294}
+.ouverture{display:flex;flex-direction:column;gap:20px;padding:8px var(--g) 88px}
+.ouverture__illu{width:100%;height:440px}
 .ouverture__illu img{width:100%;height:100%;object-fit:contain}
 .illu-d{display:none!important}
 .ouverture__texte{display:contents}
-.fiche{display:flex;align-items:center;gap:10px}
-.fiche svg{width:18px;height:18px;color:var(--doux)}
 .ouverture__cta{display:none}
 
 /* Festons */
@@ -119,11 +118,11 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .festons--creme{--f:var(--creme);background-color:var(--nuit)}
 
 /* Le lieu */
-.lieu{position:relative;overflow:hidden;background:var(--nuit);color:var(--creme);display:flex;flex-direction:column;gap:18px;padding:40px var(--g) 64px}
+.lieu{position:relative;overflow:hidden;background:var(--nuit);color:var(--creme);display:flex;flex-direction:column;gap:18px;padding:56px var(--g) 64px}
 .lieu__halo{position:absolute;left:calc(var(--g) - 110px);top:238px;width:220px;height:184px;border-radius:50%;background:var(--olive);opacity:.7;filter:blur(90px);pointer-events:none}
 .lieu>*:not(.lieu__halo){position:relative}
 .lieu__texte{display:flex;flex-direction:column;gap:18px}
-.carte{background:var(--blanc);border-radius:24px;overflow:hidden}
+.carte{background:var(--blanc);border-radius:16px;overflow:hidden}
 .carte__zone{position:relative;aspect-ratio:350/210;background:#E8E5DA url(assets/carte.webp) center/cover no-repeat}
 .carte__zone iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .carte__btn{position:absolute;left:50%;bottom:20px;transform:translateX(-50%)}
@@ -131,18 +130,20 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .carte__ext{position:absolute;right:10px;top:10px;background:var(--blanc);color:var(--nuit);border-radius:8px;padding:6px 10px;font:500 13px/1.3 var(--sans);box-shadow:0 2px 8px rgba(0,0,0,.12)}
 
 /* Programme */
-.programme{position:relative;display:flex;flex-direction:column;gap:18px;padding:48px var(--g) 36px;overflow-x:clip}
+.programme{position:relative;display:flex;flex-direction:column;gap:18px;padding:66px var(--g) 48px;overflow-x:clip}
 .prog{padding-top:8px}
 .etape{position:relative;display:grid;grid-template-columns:16px 1fr;column-gap:16px;padding-bottom:28px}
 .etape::before{content:"";grid-row:1/span 3;width:14px;height:14px;margin:10px auto 0;border-radius:50%;background:var(--nuit)}
 .etape::after{content:"";position:absolute;left:7px;top:30px;bottom:0;width:2px;background:var(--sable)}
 .etape:nth-child(3)::after,.etape:last-child::after{display:none}
-.etape--dim::before{background:var(--olive)}
+.etape--dim::before{background:#E83B48}
 .etape__icone{display:none}
 .etape__heure{grid-column:2;font:400 28px/1 var(--display);letter-spacing:-.01em;margin-bottom:4px}
 .etape__titre{grid-column:2;font:500 20px/1.2 var(--display);letter-spacing:-.005em;margin-bottom:4px}
 .etape__texte{grid-column:2;color:var(--doux)}
-.feuillage{display:none}
+.feuillage,.etincelles{display:none}
+/* Icônes illustrées : PNG transparents recolorés par masque (note de dev Figma) */
+.ico-ill{display:block;flex:none;background:var(--nuit);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 
 /* Bandeau défilant */
 .bandeau{height:66px;overflow:hidden;display:flex;align-items:center;background:linear-gradient(90deg,var(--jaune) 0%,var(--orange) 16.3%,var(--rose) 45.5%,var(--ciel) 68%,var(--olive) 100%)}
@@ -157,11 +158,11 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .infos{display:flex;flex-direction:column;gap:20px;padding:66px var(--g) 73px}
 .infos__tete{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
 .tuiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tuile{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;height:190px;padding:20px 20px 22px;border-radius:24px;overflow:hidden}
+.tuile{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;height:190px;padding:20px 20px 22px;border-radius:16px;overflow:hidden}
 .tuile::after{content:"";position:absolute;inset:0;background:var(--nuit);opacity:0;transition:opacity .2s;z-index:-1}
 .tuile:hover::after{opacity:.14}
 .tuile__haut{display:flex;align-items:center;justify-content:space-between}
-.tuile__haut .ico{width:38px;height:38px;stroke-width:1.6}
+.tuile__haut{min-height:48px}
 .tuile__fleche{display:grid;place-items:center;width:32px;height:32px;transition:transform .2s}
 .tuile__fleche svg{width:18px;height:18px}
 .tuile:hover .tuile__fleche{transform:translate(2px,-2px)}
@@ -226,15 +227,16 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
   .h2{font-size:58px;line-height:1.04;letter-spacing:-.02em}
   .lead{font-size:20px;line-height:1.5;color:var(--nuit)}
 
-  .ouverture{display:grid;grid-template-columns:minmax(0,1fr) 559px;align-items:center;gap:48px;padding:32px var(--g)}
-  .ouverture__illu{grid-column:2;grid-row:1;aspect-ratio:559/592}
+  .ouverture{display:grid;grid-template-columns:569px minmax(0,1fr);align-items:center;gap:48px;padding:32px var(--g)}
+  .ouverture__illu{grid-column:1;grid-row:1;height:auto;aspect-ratio:569/638}
   .illu-m{display:none!important}.illu-d{display:block!important}
-  .ouverture__texte{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:24px}
+  .ouverture__texte{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:24px}
+  .br-d{display:inline}
   .ouverture__cta{display:flex;align-items:center;gap:20px}
   .ouverture__cta p{font-size:14px;color:var(--doux)}
 
   .lieu-wrap{padding-top:44px}
-  .lieu{align-items:center;text-align:center;gap:55px;padding:64px var(--g)}
+  .lieu{align-items:center;text-align:center;gap:55px;padding:87px var(--g)}
   .lieu__texte{gap:20px;max-width:1000px}
   .lieu__texte p{font-size:18px}
   .lieu__halo{left:50%;top:247px;width:518px;height:436px;transform:translateX(-50%);filter:blur(150px)}
@@ -246,13 +248,14 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
   .programme{gap:48px;padding-top:80px;padding-bottom:80px}
   .prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0;position:relative;z-index:1}
-  .etape{display:flex;flex-direction:column;padding:32px 32px 36px;background:var(--blanc);border-radius:28px}
+  .etape{display:flex;flex-direction:column;align-items:center;text-align:center;padding:44px 32px 36px;background:var(--blanc);border-radius:999px 999px 24px 24px}
   .etape::before,.etape::after{display:none}
-  .etape--dim{background:var(--creme);border:1.5px solid rgba(15,56,42,.3)}
-  svg.etape__icone{display:block;width:44px;height:44px;margin:14px 14px 70px;stroke-width:2.6}
+  .etape--dim{background:var(--creme);border:1.5px dashed rgba(15,56,42,.3)}
+  .etape__icone{display:block;width:96px;height:64px;margin-bottom:56px}
   .etape__heure{font-size:56px;margin-bottom:10px;letter-spacing:-.02em;white-space:nowrap}
   .etape__titre{font-size:24px;line-height:1.5;letter-spacing:-.015em;margin-bottom:8px;white-space:nowrap}
   /* décors accrochés à la grille, pas aux bords de l'écran */
+  .etincelles{display:block;position:absolute;top:62px;left:calc(50% + 320px);width:280px;height:105px;pointer-events:none}
   .feuillage{display:block;position:absolute;top:208px;width:278px;height:336px;pointer-events:none}
   .feuillage--g{left:calc(var(--g) - 132px)}
   .feuillage--d{right:calc(var(--g) - 139px);transform:scaleX(-1)}
@@ -289,15 +292,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9H20M4 15H20"/></symbol>
   <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></symbol>
   <symbol id="i-cal" viewBox="0 0 18 18"><path d="M4.5 3.75H13.5C14.5355 3.75 15.375 4.58947 15.375 5.625V13.125C15.375 14.1605 14.5355 15 13.5 15H4.5C3.46447 15 2.625 14.1605 2.625 13.125V5.625C2.625 4.58947 3.46447 3.75 4.5 3.75Z"/><path d="M2.625 7.5H15.375M6 2.25V5.25M12 2.25V5.25"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 40 40"><path d="M20 35S31.67 24.67 31.67 15.83A11.67 11.67 0 0 0 8.33 15.83C8.33 24.67 20 35 20 35Z"/><circle cx="20" cy="15.83" r="4.17"/></symbol>
   <symbol id="i-pin-s" viewBox="0 0 18 18"><path d="M8.9 15.575S14.09 10.98 14.09 7.05A5.19 5.19 0 0 0 3.71 7.05C3.71 10.98 8.9 15.575 8.9 15.575Z"/><circle cx="8.9" cy="7.05" r="1.85"/></symbol>
-  <symbol id="i-lune" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7.42 7.42 0 0 0 20 14.5Z"/></symbol>
-  <symbol id="i-tshirt" viewBox="0 0 24 24"><path d="M8 3.5L3.5 6.5L5.5 10.5L7.5 9.5V20H16.5V9.5L18.5 10.5L20.5 6.5L16 3.5C15.5 5 14 6 12.5 6C11 6 8.5 5 8 3.5Z"/></symbol>
-  <symbol id="i-ballon" viewBox="0 0 24 24"><path d="M12 3A5 5 0 0 1 17 8C17 11.5 14 14.5 12 14.5S7 11.5 7 8A5 5 0 0 1 12 3Z"/><path d="M12 16C12 18 10 18.5 11 21"/></symbol>
-  <symbol id="i-arche" viewBox="0 0 41 41"><path d="M8.54 35.88V18.79A11.96 11.96 0 0 1 32.46 18.79V35.88"/><path d="M5.13 35.88H35.88"/><circle cx="20.44" cy="4.5" r="2.22"/><path d="M27.33 36.44C27.33 38.33 24.53 39.86 21.07 39.86S14.81 38.33 14.81 36.44"/></symbol>
-  <symbol id="i-verre" viewBox="0 0 45 45"><path d="M15 5.63H30L28.88 16.88A6.38 6.38 0 0 1 16.13 16.88Z"/><path d="M22.5 23.44V37.5M15.94 37.5H29.06"/></symbol>
-  <symbol id="i-fourchette" viewBox="0 0 46 46"><path d="M9.58 5.75V19.17A3.83 3.83 0 0 0 17.25 19.17V5.75M13.42 19.17V40.25M34.5 40.25V5.75C30.28 5.75 27.79 10.54 27.79 19.17H34.5"/></symbol>
-  <symbol id="i-tasse" viewBox="0 0 53 32"><path d="M9.35 5.07H36.96V15.07A12.22 12.22 0 0 1 24.81 27.29H21.5A12.22 12.22 0 0 1 9.35 15.07Z"/><path d="M36.96 9.51H40.49A5.33 5.33 0 0 1 40.49 20.18H36.52"/></symbol>
 </svg>
 
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -347,13 +342,12 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
   <section class="ouverture" aria-labelledby="titre">
     <div class="ouverture__illu">
-      <img class="illu-m" src="assets/illu-mobile.webp" width="340" height="294" alt="Illustration : Celia et Brian assis au milieu de grands cœurs et de fleurs.">
-      <img class="illu-d" src="assets/illu-desktop.webp" width="559" height="592" alt="Illustration : Celia et Brian assis au milieu de grands cœurs et de fleurs.">
+      <img class="illu-m" src="assets/illu-mobile.webp" width="350" height="440" alt="Illustration d’Aadorah : Celia et Brian enlacés avec leurs deux chats, dans une couronne de coquelicots.">
+      <img class="illu-d" src="assets/illu-desktop.webp" width="569" height="638" alt="Illustration d’Aadorah : Celia et Brian enlacés avec leurs deux chats, dans une couronne de coquelicots.">
     </div>
     <div class="ouverture__texte">
-      <p class="fiche"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Samedi 20 mai 2028 · 14h30</p>
       <h1 class="display" id="titre"><b>Celia &amp; Brian</b>on se marie !</h1>
-      <p class="lead">Et on a envie de fêter ça dehors avec vous !</p>
+      <p class="lead">Et on a envie de fêter ça avec vous !<br class="br-d"> Rendez-vous le samedi 20 mai 2028 à 14h30.</p>
       <div class="ouverture__cta">
         <a class="btn" href="je-reponds.html" data-todo>Je viens !<span class="rond"><svg class="i" aria-hidden="true"><use href="#i-fleche"/></svg></span></a>
         <p>Réponse avant le 20 février 2028</p>
@@ -379,14 +373,15 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
   <div class="festons festons--creme" aria-hidden="true"></div>
   <section class="programme" aria-labelledby="t-prog">
+    <img class="etincelles" src="assets/etincelles.webp" width="280" height="105" alt="" aria-hidden="true">
     <img class="feuillage feuillage--g" src="assets/feuillage.webp" width="278" height="336" alt="" aria-hidden="true">
     <img class="feuillage feuillage--d" src="assets/feuillage.webp" width="278" height="336" alt="" aria-hidden="true">
     <h2 class="h2" id="t-prog">Samedi 20 mai, <span class="nobr">le programme.</span></h2>
     <ol class="prog">
-      <li class="etape"><svg class="i etape__icone" style="color:var(--orange)" aria-hidden="true"><use href="#i-arche"/></svg><p class="etape__heure">14h30</p><h3 class="etape__titre">On se dit oui</h3><p class="etape__texte">Cérémonie en plein air. Merci d’arriver 30&nbsp;minutes avant.</p></li>
-      <li class="etape"><svg class="i etape__icone" style="color:var(--rose)" aria-hidden="true"><use href="#i-verre"/></svg><p class="etape__heure">16h30</p><h3 class="etape__titre">On trinque</h3><p class="etape__texte">Vin d’honneur, tous ensemble.</p></li>
-      <li class="etape"><svg class="i etape__icone" style="color:var(--ciel)" aria-hidden="true"><use href="#i-fourchette"/></svg><p class="etape__heure">19h</p><h3 class="etape__titre">On passe à table</h3><p class="etape__texte">Les foodtrucks ouvrent.</p></li>
-      <li class="etape etape--dim"><svg class="i etape__icone" aria-hidden="true"><use href="#i-tasse"/></svg><p class="etape__heure">Dim. 21</p><h3 class="etape__titre">On remet ça</h3><p class="etape__texte">Brunch offert à tout le monde, au Domaine.</p></li>
+      <li class="etape"><span class="ico-ill etape__icone" style="--i:url(assets/icones/alliances.webp)" aria-hidden="true"></span><p class="etape__heure">14h30</p><h3 class="etape__titre">On se dit oui</h3><p class="etape__texte">Cérémonie en plein air. Merci d’arriver 30&nbsp;minutes avant.</p></li>
+      <li class="etape"><span class="ico-ill etape__icone" style="--i:url(assets/icones/verres.webp)" aria-hidden="true"></span><p class="etape__heure">16h30</p><h3 class="etape__titre">On trinque</h3><p class="etape__texte">Vin d’honneur, tous ensemble.</p></li>
+      <li class="etape"><span class="ico-ill etape__icone" style="--i:url(assets/icones/foodtruck.webp)" aria-hidden="true"></span><p class="etape__heure">19h</p><h3 class="etape__titre">On passe à table</h3><p class="etape__texte">Les foodtrucks ouvrent.</p></li>
+      <li class="etape etape--dim"><span class="ico-ill etape__icone" style="--i:url(assets/icones/croissant.webp)" aria-hidden="true"></span><p class="etape__heure">Dim. 21</p><h3 class="etape__titre">On remet ça</h3><p class="etape__texte">Brunch offert à tout le monde, au Domaine.</p></li>
     </ol>
   </section>
 
@@ -403,10 +398,10 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
       <a class="lien" href="infos.html" data-todo>Tout voir<svg class="i" aria-hidden="true"><use href="#i-fleche"/></svg></a>
     </div>
     <ul class="tuiles">
-      <li><a class="tuile t-olive" href="infos.html#venir" data-todo><span class="tuile__haut"><svg class="i ico" aria-hidden="true"><use href="#i-pin"/></svg><span class="tuile__fleche"><svg class="i" aria-hidden="true"><use href="#i-haut"/></svg></span></span><span><h3>Venir</h3><p>Adresse, parking, covoiturage</p></span></a></li>
-      <li><a class="tuile t-ciel" href="infos.html#dormir" data-todo><span class="tuile__haut"><svg class="i ico" aria-hidden="true"><use href="#i-lune"/></svg><span class="tuile__fleche"><svg class="i" aria-hidden="true"><use href="#i-haut"/></svg></span></span><span><h3>Dormir</h3><p>Au Domaine ou tout près</p></span></a></li>
-      <li><a class="tuile t-orange" href="infos.html#tenue" data-todo><span class="tuile__haut"><svg class="i ico" aria-hidden="true"><use href="#i-tshirt"/></svg><span class="tuile__fleche"><svg class="i" aria-hidden="true"><use href="#i-haut"/></svg></span></span><span><h3>La tenue</h3><p>De la couleur, bienvenue</p></span></a></li>
-      <li><a class="tuile t-rose" href="infos.html#enfants" data-todo><span class="tuile__haut"><svg class="i ico" aria-hidden="true"><use href="#i-ballon"/></svg><span class="tuile__fleche"><svg class="i" aria-hidden="true"><use href="#i-haut"/></svg></span></span><span><h3>Les enfants</h3><p>Baby-sitter de 18 h à minuit</p></span></a></li>
+      <li><a class="tuile t-olive" href="infos.html#venir" data-todo><span class="tuile__haut"><span class="ico-ill" style="--i:url(assets/icones/voiture.webp);width:68px;height:32px" aria-hidden="true"></span><span class="tuile__fleche"><svg class="i" aria-hidden="true"><use href="#i-haut"/></svg></span></span><span><h3>Venir</h3><p>Adresse, parking, covoiturage</p></span></a></li>
+      <li><a class="tuile t-ciel" href="infos.html#dormir" data-todo><span class="tuile__haut"><span class="ico-ill" style="--i:url(assets/icones/lit.webp);width:67px;height:48px" aria-hidden="true"></span><span class="tuile__fleche"><svg class="i" aria-hidden="true"><use href="#i-haut"/></svg></span></span><span><h3>Dormir</h3><p>Au Domaine ou tout près</p></span></a></li>
+      <li><a class="tuile t-orange" href="infos.html#tenue" data-todo><span class="tuile__haut"><span class="ico-ill" style="--i:url(assets/icones/tenue.webp);width:55px;height:48px" aria-hidden="true"></span><span class="tuile__fleche"><svg class="i" aria-hidden="true"><use href="#i-haut"/></svg></span></span><span><h3>La tenue</h3><p>De la couleur, bienvenue</p></span></a></li>
+      <li><a class="tuile t-rose" href="infos.html#enfants" data-todo><span class="tuile__haut"><span class="ico-ill" style="--i:url(assets/icones/enfant.webp);width:57px;height:48px" aria-hidden="true"></span><span class="tuile__fleche"><svg class="i" aria-hidden="true"><use href="#i-haut"/></svg></span></span><span><h3>Les enfants</h3><p>Baby-sitter de 18 h à minuit</p></span></a></li>
     </ul>
   </section>
 
