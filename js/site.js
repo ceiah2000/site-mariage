@@ -41,6 +41,25 @@
     t = setTimeout(() => toast.classList.remove('vu'), 2600);
   };
 
+  // Infos pratiques : sur mobile et tablette, 3 adresses par groupe puis « Voir plus » (sans JS, tout est visible)
+  document.querySelectorAll('.adr-groupe').forEach((g) => {
+    const items = g.querySelectorAll('.adr');
+    if (items.length <= 3) return;
+    const en = document.documentElement.lang === 'en';
+    const reste = items.length - 3;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'adr-plus';
+    b.innerHTML = (en ? `Show ${reste} more` : `Voir ${reste === 1 ? "l’autre adresse" : `les ${reste} autres`}`) + '<svg class="i" aria-hidden="true"><use href="#i-bas"/></svg>';
+    b.addEventListener('click', () => {
+      g.classList.remove('replie');
+      b.remove();
+      items[3].querySelector('a')?.focus({ preventScroll: true });
+    });
+    g.classList.add('replie');
+    g.appendChild(b);
+  });
+
   // Infos pratiques : copier l'adresse du Domaine
   const copier = document.getElementById('copier-adresse');
   if (copier) copier.addEventListener('click', async () => {
