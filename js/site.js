@@ -1,6 +1,15 @@
 // Celia & Brian — scripts communs à toutes les pages. Aucune dépendance externe.
 // Chaque bloc vérifie que ses éléments existent : une page sans carte ou sans bouton flottant ne plante pas.
 {
+  const EN = document.documentElement.lang === 'en';
+
+  // Langue : on retient la dernière langue visitée, pour renvoyer vers la bonne page « Merci » après le formulaire
+  const memo = (v) => { try { if (v) sessionStorage.setItem('langue', v); return sessionStorage.getItem('langue'); } catch { return null; } };
+  const surMerci = /\/merci(\.html)?$/.test(location.pathname);
+  if (surMerci && !EN && memo() === 'en') location.replace('en/merci.html');
+  else if (!surMerci) memo(EN ? 'en' : 'fr');
+  document.querySelectorAll('[data-langue]').forEach((a) => a.addEventListener('click', () => memo(a.dataset.langue)));
+
   const menu = document.getElementById('menu');
   const ouvrir = document.getElementById('ouvrir-menu');
   const fermer = document.getElementById('fermer-menu');
@@ -45,12 +54,11 @@
   document.querySelectorAll('.adr-groupe').forEach((g) => {
     const items = g.querySelectorAll('.adr');
     if (items.length <= 3) return;
-    const en = document.documentElement.lang === 'en';
-    const reste = items.length - 3;
+        const reste = items.length - 3;
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'adr-plus';
-    b.innerHTML = (en ? `Show ${reste} more` : `Voir ${reste === 1 ? "l’autre adresse" : `les ${reste} autres`}`) + '<svg class="i" aria-hidden="true"><use href="#i-bas"/></svg>';
+    b.innerHTML = (EN ? `Show ${reste} more` : `Voir ${reste === 1 ? "l’autre adresse" : `les ${reste} autres`}`) + '<svg class="i" aria-hidden="true"><use href="#i-bas"/></svg>';
     b.addEventListener('click', () => {
       g.classList.remove('replie');
       b.remove();
@@ -63,17 +71,15 @@
   // Infos pratiques : copier l'adresse du Domaine
   const copier = document.getElementById('copier-adresse');
   if (copier) copier.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(copier.dataset.adresse); dire('Adresse copiée.'); }
+    try { await navigator.clipboard.writeText(copier.dataset.adresse); dire(EN ? 'Address copied.' : 'Adresse copiée.'); }
     catch { dire(copier.dataset.adresse); }
   });
 
   document.querySelectorAll('[data-todo]').forEach((a) => a.addEventListener('click', (e) => {
     if (!toast) return;
     e.preventDefault();
-    const label = a.textContent.trim();
-    toast.textContent = a.dataset.todo ? a.dataset.todo
-      : /répond|viens/i.test(label) ? 'Le formulaire de réponse ouvre très bientôt.'
-      : a.lang === 'en' ? 'English version coming soon.'
+      toast.textContent = a.dataset.todo ? a.dataset.todo
+      : EN ? 'Coming very soon.'
       : 'Cette page arrive très bientôt.';
     toast.classList.add('vu');
     clearTimeout(t);

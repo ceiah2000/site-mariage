@@ -10,6 +10,7 @@ Maquettes : Figma « MAI-2028 », page « Site final ». Règles de grille : sty
 - `je-reponds.html` : formulaire Tally intégré
 - `merci.html` : page affichée après l'envoi du formulaire (redirection réglée dans Tally), avec `mariage-celia-brian.ics` pour l'agenda
 - `404.html` : page introuvable (servie automatiquement par Netlify)
+- `en/` : version anglaise des mêmes pages (+ `celia-brian-wedding.ics` et une 404 anglaise). Elle est générée à partir des pages FR : toute modification d'un texte FR doit être reportée dans la table de traduction puis la version anglaise régénérée. Le formulaire Tally reste en français (traductions Tally = offre Pro) : la page `en/je-reponds.html` affiche un lexique des questions. Après le formulaire, un invité venu de la version anglaise est renvoyé vers `en/merci.html`.
 - Coordonnées des mariés et des témoins : boutons en attente (`data-todo`) dans `faq.html` et `merci.html`, à remplacer par des liens `tel:` / `mailto:`
 - `js/site.js` : menu, bouton flottant, carte chargée au clic, messages des pages à venir
 - `assets/` : images (WebP)

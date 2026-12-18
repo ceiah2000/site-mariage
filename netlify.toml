@@ -29,3 +29,15 @@
   [headers.values]
     Content-Type = "text/calendar; charset=utf-8"
     Content-Disposition = "attachment; filename=\"mariage-celia-brian.ics\""
+
+# Version anglaise : fichier agenda et page 404 en anglais sous /en/
+[[headers]]
+  for = "/en/celia-brian-wedding.ics"
+  [headers.values]
+    Content-Type = "text/calendar; charset=utf-8"
+    Content-Disposition = "attachment; filename=\"celia-brian-wedding.ics\""
+
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404.html"
+  status = 404

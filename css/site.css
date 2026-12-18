@@ -527,3 +527,11 @@ a.adr__tel:hover{color:var(--nuit)}
   .perdu h1{font-size:72px}
 }
 @media (min-width:1200px){.faq__tete .tete__intro{max-width:none;text-align:left}}
+/* Version anglaise : lexique sous le formulaire (le formulaire Tally reste en français) */
+.lexique{margin-top:20px;padding:20px 18px 8px;background:var(--blanc);border-radius:16px;color:var(--nuit);text-align:left}
+.lexique h2{font:600 16px/1.3 var(--sans);margin:0 0 4px}
+.lexique>p{font-size:14px;line-height:1.5;color:var(--doux);margin:0 0 8px}
+.lexique dl{margin:0;font-size:13px;line-height:1.45}
+.lexique dl div{padding:10px 0;border-top:1px solid var(--sable)}
+.lexique dt{font-weight:600}
+.lexique dd{margin:2px 0 0;color:var(--doux)}
