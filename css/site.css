@@ -408,10 +408,10 @@ a.adr__tel:hover{color:var(--nuit)}
 .qr p{padding:0 44px 22px 0;color:var(--doux)}
 
 /* Contacts */
-.contacts{display:flex;flex-direction:column;gap:28px;padding:32px var(--g) 72px}
+.contacts{display:flex;flex-direction:column;gap:28px;padding:32px var(--g) 72px;background:var(--nuit);color:var(--creme)}
 .contacts__grille{display:grid;gap:32px}
 .contacts__groupe h3{font:500 22px/1.2 var(--display);letter-spacing:-.01em}
-.contacts__groupe>p{color:var(--doux);margin:4px 0 14px}
+.contacts__groupe>p{color:var(--creme);opacity:.75;margin:4px 0 14px}
 .contacts__carte{background:var(--blanc);border-radius:16px;padding:0 16px}
 .contact{display:flex;align-items:center;gap:14px;padding:14px 0}
 .contact+.contact{border-top:1px solid var(--sable)}
@@ -535,3 +535,7 @@ a.adr__tel:hover{color:var(--nuit)}
 .lexique dl div{padding:10px 0;border-top:1px solid var(--sable)}
 .lexique dt{font-weight:600}
 .lexique dd{margin:2px 0 0;color:var(--doux)}
+/* Bloc contacts en fin de page (merci) : filet discret avant le pied de page, lui aussi foncé */
+main>.contacts:last-child{padding-bottom:0}
+main>.contacts:last-child::after{content:"";display:block;height:1px;background:rgba(253,250,235,.2);margin-top:28px}
+@media (min-width:1200px){main>.contacts:last-child::after{margin-top:48px}}
