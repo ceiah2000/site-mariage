@@ -1,0 +1,154 @@
+/* Faire-part numérique (page non listée) — suit les maquettes « Faire-part 1 → 5 » et « Chargement » de la page Site final :
+   chargement → enveloppe fermée → le rabat s'ouvre → la carte sort → la carte passe au premier plan → accueil.
+   La carte reprend le faire-part papier A6 (420 × 592, page « Faire part » du Figma) : positions en % de la carte,
+   textes en cqw (1cqw = 1/100 de la largeur de la carte). */
+@font-face{font-family:"Caudex";font-weight:700;font-display:swap;src:url(../fonts/caudex-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Cinzel";font-weight:400;font-display:swap;src:url(../fonts/cinzel-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Funnel Sans";font-weight:300;font-display:swap;src:url(../fonts/funnel-sans-latin-300-normal.woff2) format("woff2")}
+
+.fp-page{background:var(--nuit)}
+.fp-page .mob{display:inline}
+.fp{
+  --we:min(82vw,320px);                    /* enveloppe */
+  --he:calc(var(--we) * .675);
+  --wc:calc(var(--we) * .85);              /* carte */
+  --hc:calc(var(--wc) * 1.4095);
+  --dur:.8s;--ease:cubic-bezier(.22,.8,.25,1);
+  position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--nuit);color:var(--creme);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:0 20px calc(24px + env(safe-area-inset-bottom))
+}
+
+/* ---------- Décor ---------- */
+.fp__fleurs{position:absolute;pointer-events:none;height:auto;transition:opacity var(--dur) ease}
+.fp__fleurs--haut{left:-58px;top:-76px;width:150px}
+.fp__fleurs--bas{right:-18px;bottom:31px;width:150px}
+.fp__confettis i{position:absolute;border-radius:50%;width:8px;height:8px}
+.fp__confettis i:nth-child(1){left:10%;top:33%;background:var(--jaune)}
+.fp__confettis i:nth-child(2){left:88%;top:27%;width:10px;height:10px;background:var(--rose)}
+.fp__confettis i:nth-child(3){left:6%;top:74%;width:7px;height:7px;background:var(--ciel)}
+.fp__confettis i:nth-child(4){left:93%;top:62%;background:var(--olive)}
+.fp__confettis i:nth-child(5){left:22%;top:90%;width:10px;height:10px;background:var(--orange)}
+.fp__confettis i:nth-child(6){left:78%;top:86%;width:7px;height:7px;background:var(--jaune)}
+.fp__confettis i:nth-child(7){left:52%;top:6%;width:7px;height:7px;background:var(--rose)}
+.fp__confettis i:nth-child(8){left:8%;top:20%;width:6px;height:6px;background:var(--ciel)}
+.fp__confettis i:nth-child(9){left:86%;top:76%;background:var(--olive)}
+.fp__confettis i:nth-child(10){left:45%;top:97%;width:6px;height:6px;background:var(--orange)}
+.fp__confettis i:nth-child(11){left:96%;top:90%;width:9px;height:9px;background:var(--jaune)}
+.fp__confettis i:nth-child(12){left:4%;top:50%;background:var(--rose)}
+.fp__langue{position:absolute;z-index:8;top:20px;right:20px;color:var(--creme)}
+.fp__langue a,.fp__langue span{opacity:.7}
+
+/* ---------- Titre, boutons ---------- */
+.fp__titre{position:relative;z-index:1;margin:0 0 calc(var(--he) * .6 + 18px);text-align:center;font:400 32px/1.06 var(--display);letter-spacing:-.015em;transition:opacity .5s ease,transform .5s ease}
+.btn--l{padding:14px 14px 14px 26px;font-size:17px;gap:14px}
+.btn--l .rond{width:40px;height:40px}
+.btn--l .rond svg{width:18px;height:18px}
+.fp__actions{position:relative;z-index:7;display:grid;place-items:center;margin-top:64px;min-height:68px}
+.fp__ouvrir,.fp__suite{grid-area:1/1;transition:opacity .4s ease,transform .4s ease}
+.fp__suite{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(8px);pointer-events:none}
+.fp__lien{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;background:none;border:0;color:var(--creme);font:500 14px/1.4 var(--sans);cursor:pointer}
+.fp__lien svg.i{width:16px;height:16px}
+.fp__passer{position:absolute;z-index:7;left:50%;bottom:calc(32px + env(safe-area-inset-bottom));transform:translateX(-50%);transition:opacity .4s ease}
+
+/* ---------- Enveloppe ---------- */
+.fp__env{position:relative;width:var(--we);height:var(--he);flex:none;cursor:pointer}
+.fp__dos,.fp__poche,.fp__rabat,.fp__cachet{transition:transform var(--dur) var(--ease),opacity var(--dur) ease}
+.fp__dos{position:absolute;inset:0;background:var(--creme);border-radius:8px}
+.fp__poche{position:absolute;inset:0;z-index:3;width:100%;height:100%;fill:var(--creme);filter:drop-shadow(0 -1px 1px rgba(15,56,42,.08))}
+/* La fente laisse dépasser la carte par le haut, jamais par le bas de l'enveloppe */
+.fp__fente{position:absolute;z-index:2;left:0;right:0;bottom:0;top:-300vh;overflow:hidden;pointer-events:none}
+.fp__rabat{position:absolute;z-index:4;left:0;right:0;top:0;height:60%;transform-origin:50% 0;transform:perspective(900px) rotateX(0);
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.16))}
+.fp__rabat span{position:absolute;inset:0;background:var(--blanc);clip-path:polygon(0 0,100% 0,50% 100%);transition:background var(--dur) ease}
+.fp__cachet{position:absolute;z-index:5;left:50%;top:60%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
+  background:var(--jaune);color:var(--nuit);display:grid;place-items:center;font:500 17px/1 var(--display);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+
+/* ---------- Carte ---------- */
+.fp__carte{position:absolute;left:calc(var(--we) * .075);top:calc(300vh + var(--he) * .065);width:var(--wc);height:var(--hc);
+  transform-origin:50% 50%;transition:transform 1s var(--ease)}
+.fp__flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:perspective(1400px) rotateY(0);transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+.fp__face{position:absolute;inset:0;overflow:hidden;border-radius:4px;container-type:inline-size;text-align:center;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 12px 34px rgba(0,0,0,.3)}
+.fp__face p,.fp__face img,.fp__face svg,.fp__face span{position:absolute;margin:0}
+.fp__face p{left:9.52%;right:9.52%}
+.fp__recto{background:#FFFFF4;color:#482316}
+.fp__marie{top:4.73%;z-index:1;font:400 3.095cqw/1.25 var(--sans);letter-spacing:.3em;text-transform:uppercase}
+.fp__illu{left:6.43%;top:6.08%;width:87.14%;height:83.28%;object-fit:contain}
+.fp__date{top:80.74%;font:400 3.333cqw/1.3 var(--sans);letter-spacing:.2em}
+.fp__filet{top:85.47%;width:13.33%;height:1px;background:#482316}
+.fp__filet--g{left:32.38%}.fp__filet--d{left:54.29%}
+.fp__etincelle{left:48.57%;top:84.46%;width:2.857cqw;height:2.857cqw;fill:#482316}
+.fp p.fp__noms{top:87.16%;left:2%;right:2%;font:700 10cqw/1.25 "Caudex",Georgia,serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.fp__noms small{font-size:.571em}
+.fp__verso{background:#FDFAEB;color:#334A4A;transform:rotateY(180deg)}
+.fp__gardez{top:7.43%;font:400 2.619cqw/1.3 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#E83B48}
+.fp p.fp__grande-date{top:11.15%;left:2%;right:2%;font:400 9.524cqw/1.35 "Cinzel",Georgia,serif;white-space:nowrap}
+.fp__noms2{top:20.95%;font:400 4.048cqw/1.35 "Cinzel",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#804F3D}
+.fp__noms2 small{font-size:.588em}
+.fp p.fp__texte{top:28.04%;left:9%;right:9%;font:300 3.9cqw/1.5 var(--sans)}
+.fp__etincelles{left:16.67%;top:48%;width:66.67%;height:auto}
+.fp__trinquer{left:41%;top:54%;width:18%;height:auto}
+.fp__guirlande{left:0;top:74.32%;width:100%;height:auto}
+
+/* ---------- Étapes (data-etat posé par js/faire-part.js) ---------- */
+.fp:not([data-etat=ferme]) .fp__env{cursor:default}
+.fp:not([data-etat=ferme]) .fp__ouvrir{opacity:0;transform:translateY(8px);pointer-events:none}
+.fp:not([data-etat=ferme]) .fp__cachet{opacity:0;transform:scale(.6)}
+/* 1. Le rabat s'ouvre et laisse voir l'intérieur rose */
+.fp:not([data-etat=ferme]) .fp__rabat{transform:perspective(900px) rotateX(180deg)}
+.fp:not([data-etat=ferme]) .fp__rabat span{background:var(--rose)}
+/* 2. La carte sort par le haut */
+.fp:is([data-etat=sortie],[data-etat=libre],[data-etat=verso],[data-etat=recto]) .fp__rabat{z-index:1}
+.fp[data-etat=sortie] .fp__carte{transform:translateY(calc(var(--hc) * -.75))}
+.fp:is([data-etat=sortie],[data-etat=libre],[data-etat=verso],[data-etat=recto]) .fp__titre{opacity:0;transform:translateY(-12px)}
+/* 3. L'enveloppe glisse vers le bas, la carte vient au premier plan (déplacement calculé en JS) */
+.fp:is([data-etat=libre],[data-etat=verso],[data-etat=recto]) .fp__fente{overflow:visible;z-index:6;pointer-events:auto}
+.fp:is([data-etat=libre],[data-etat=verso],[data-etat=recto]) .fp__carte{transform:translate(var(--tx,0),var(--ty,0)) scale(var(--sc,1));cursor:pointer}
+.fp:is([data-etat=libre],[data-etat=verso],[data-etat=recto]) :is(.fp__dos,.fp__poche){transform:translateY(80vh);opacity:0}
+.fp:is([data-etat=libre],[data-etat=verso],[data-etat=recto]) .fp__rabat{transform:translateY(80vh) perspective(900px) rotateX(180deg);opacity:0}
+.fp:is([data-etat=libre],[data-etat=verso],[data-etat=recto]) .fp__passer{opacity:0;pointer-events:none}
+/* 4. La carte se retourne ; on peut la retourner à nouveau, puis entrer */
+.fp[data-etat=verso] .fp__flip{transform:perspective(1400px) rotateY(180deg)}
+.fp:is([data-etat=verso],[data-etat=recto]) .fp__suite{opacity:1;transform:none;pointer-events:auto}
+.fp.sans-transition *{transition:none!important}
+
+/* ---------- Chargement ---------- */
+.fp-charge{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background:var(--nuit);color:var(--creme);text-align:center;transition:opacity .5s ease,visibility 0s .5s;
+  animation:fp-masquer 0s 5s forwards}   /* sans JS, l'écran de chargement s'efface seul */
+.fp-charge p{margin:0}
+.fp-charge__noms{font:500 20px/1.2 var(--display)}
+.fp-charge__date{font-size:14px}
+.fp-charge__points{display:flex;gap:10px;height:30px;align-items:flex-end}
+.fp-charge__points span{width:12px;height:12px;border-radius:50%;animation:fp-saut 1.1s ease-in-out infinite}
+.fp-charge__points span:nth-child(1){background:var(--olive)}
+.fp-charge__points span:nth-child(2){background:var(--ciel);animation-delay:.12s}
+.fp-charge__points span:nth-child(3){background:var(--orange);animation-delay:.24s}
+.fp-charge__points span:nth-child(4){background:var(--rose);animation-delay:.36s}
+.fp-charge__points span:nth-child(5){background:var(--jaune);animation-delay:.48s}
+.fp-charge.fini{opacity:0;visibility:hidden}
+@keyframes fp-saut{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}}
+@keyframes fp-masquer{to{opacity:0;visibility:hidden}}
+
+@media (min-width:768px){
+  .fp{--we:440px}
+  .fp-page .mob{display:none}
+  .fp__titre{font-size:48px}
+  .fp__fleurs--haut{left:-60px;top:-70px;width:280px}
+  .fp__fleurs--bas{right:-20px;bottom:45px;width:280px}
+  .fp__cachet{width:74px;height:74px;margin:-37px 0 0 -37px;font-size:21px}
+}
+@media (min-width:1200px){
+  .fp{--we:520px}
+  .fp__titre{font-size:58px;line-height:1.04;letter-spacing:-.02em;margin-bottom:142px}
+  .fp[data-etat=ouvert] .fp__titre{opacity:0;transform:translateY(-12px)}  /* le rabat ouvert passe sur le titre */
+  .fp__fleurs--haut{width:360px}
+  .fp__fleurs--bas{width:340px}
+  .fp__cachet{width:84px;height:84px;margin:-42px 0 0 -42px;font-size:24px}
+}
+@media (max-height:760px) and (min-width:768px){.fp{--we:380px}.fp .fp__titre{font-size:40px;margin-bottom:calc(var(--he) * .6 + 18px)}.fp__actions{margin-top:40px}}
+@media (prefers-reduced-motion:reduce){
+  .fp *,.fp-charge{transition:none!important}
+  .fp-charge__points span{animation:none}
+}
